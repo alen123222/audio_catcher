@@ -1,0 +1,213 @@
+/* AudioCatcher Modern Dark QSS Theme */
+
+QMainWindow {
+    background-color: #0d1117;
+    color: #c9d1d9;
+    font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+}
+
+QWidget {
+    color: #c9d1d9;
+    font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+    font-size: 13px;
+}
+
+/* 顶部与容器面板 */
+QGroupBox, QFrame#cardContainer {
+    background-color: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 12px;
+    padding: 12px;
+    margin-top: 8px;
+}
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    left: 14px;
+    padding: 0 6px;
+    color: #58a6ff;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* 按钮样式设计 */
+QPushButton {
+    background-color: #21262d;
+    color: #c9d1d9;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    padding: 8px 18px;
+    font-weight: 600;
+    min-height: 20px;
+}
+
+QPushButton:hover {
+    background-color: #30363d;
+    border-color: #8b949e;
+    color: #ffffff;
+}
+
+QPushButton:pressed {
+    background-color: #161b22;
+    border-color: #58a6ff;
+}
+
+/* 录音主动作按钮 */
+QPushButton#btnRecord {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #da3633, stop:1 #f85149);
+    color: #ffffff;
+    border: none;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 20px;
+    padding: 10px 24px;
+}
+
+QPushButton#btnRecord:hover {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #f85149, stop:1 #ff7b72);
+}
+
+QPushButton#btnRecord:disabled {
+    background-color: #30363d;
+    color: #484f58;
+}
+
+QPushButton#btnStop {
+    background-color: #21262d;
+    color: #f85149;
+    border: 1px solid #f85149;
+    border-radius: 20px;
+    padding: 10px 24px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+QPushButton#btnStop:hover {
+    background-color: rgba(248, 81, 73, 0.15);
+}
+
+QPushButton#btnPause {
+    background-color: #21262d;
+    color: #e3b341;
+    border: 1px solid #e3b341;
+    border-radius: 20px;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+QPushButton#btnPause:hover {
+    background-color: rgba(227, 179, 65, 0.15);
+}
+
+/* 待机按钮样式 */
+QPushButton#btnStandby {
+    background-color: #21262d;
+    color: #e3b341;
+    border: 1px solid #e3b341;
+    border-radius: 20px;
+    padding: 10px 24px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+QPushButton#btnStandby:hover {
+    background-color: rgba(227, 179, 65, 0.15);
+}
+
+QPushButton#btnStandby:disabled {
+    background-color: #30363d;
+    color: #484f58;
+    border-color: #30363d;
+}
+
+/* ComboBox 下拉框 */
+QComboBox {
+    background-color: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 6px;
+    padding: 6px 12px;
+    color: #58a6ff;
+    font-weight: 500;
+}
+
+QComboBox:hover {
+    border-color: #58a6ff;
+}
+
+QComboBox::drop-down {
+    border: none;
+    width: 20px;
+}
+
+QComboBox QAbstractItemView {
+    background-color: #161b22;
+    border: 1px solid #30363d;
+    selection-background-color: #1f6feb;
+    selection-color: #ffffff;
+    padding: 4px;
+}
+
+/* 输入框与标签 */
+QLineEdit {
+    background-color: #0d1117;
+    border: 1px solid #30363d;
+    border-radius: 6px;
+    padding: 6px 10px;
+    color: #c9d1d9;
+}
+
+QLineEdit:focus {
+    border-color: #58a6ff;
+}
+
+QLabel#lblTimer {
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 28px;
+    font-weight: bold;
+    color: #3fb950;
+}
+
+/* 音量电平进度条 */
+QProgressBar#vuMeter {
+    border: 1px solid #30363d;
+    border-radius: 4px;
+    background-color: #0d1117;
+    text-align: center;
+    max-height: 10px;
+}
+
+QProgressBar#vuMeter::chunk {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #3fb950, stop:0.7 #d29922, stop:1 #f85149);
+    border-radius: 3px;
+}
+
+/* 列表与表格 */
+QListWidget, QTableWidget {
+    background-color: #0d1117;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    outline: none;
+}
+
+QListWidget::item {
+    padding: 8px 12px;
+    border-bottom: 1px solid #21262d;
+    border-radius: 4px;
+}
+
+QListWidget::item:hover {
+    background-color: #161b22;
+}
+
+QListWidget::item:selected {
+    background-color: #1f6feb;
+    color: #ffffff;
+}
+
+/* 状态栏 */
+QStatusBar {
+    background-color: #161b22;
+    border-top: 1px solid #30363d;
+    color: #8b949e;
+}

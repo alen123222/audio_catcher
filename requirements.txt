@@ -1,0 +1,7 @@
+PyAudioWPatch>=0.2.12
+PyQt6>=6.5.0
+pyqtgraph>=0.13.0
+numpy>=1.24.0
+soundfile>=0.12.0
+psutil>=5.9.0
+pyinstaller>=6.0.0
