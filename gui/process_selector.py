@@ -3,7 +3,6 @@ from PyQt6.QtWidgets import (
     QLineEdit, QListWidget, QListWidgetItem, QPushButton, QRadioButton, QButtonGroup
 )
 from PyQt6.QtCore import Qt
-from core.process_scanner import ProcessScanner
 
 class ProcessSelectorDialog(QDialog):
     """音频采集源选择对话框 (支持全局环回 / 识别特定播放器及设备)"""
@@ -16,7 +15,6 @@ class ProcessSelectorDialog(QDialog):
         
         self.selected_mode = "system"  # "system" or "device"
         self.selected_device_index = None
-        self.selected_process = None
 
         self.init_ui()
         self.load_devices()
@@ -27,9 +25,9 @@ class ProcessSelectorDialog(QDialog):
         # 模式选择单选框组
         self.mode_group = QButtonGroup(self)
         
-        self.radio_system = QRadioButton("🌐 截取电脑全局正在播放的所有音频 (WASAPI System Loopback)")
+        self.radio_system = QRadioButton("🌐 截取系统默认音频输出 (全局WASAPI环回)")
         self.radio_system.setChecked(True)
-        self.radio_device = QRadioButton("🎯 指定特定音频设备 / 播放节点")
+        self.radio_device = QRadioButton("🎯 指定特定声卡/音频设备 (如外接显示器、独立声卡)")
 
         self.mode_group.addButton(self.radio_system, 1)
         self.mode_group.addButton(self.radio_device, 2)
@@ -93,20 +91,6 @@ class ProcessSelectorDialog(QDialog):
             item.setData(Qt.ItemDataRole.UserRole, idx)
             self.list_widget.addItem(item)
 
-        # 加载识别到的活跃音频播放器进程信息作为辅助标识
-        procs = ProcessScanner.get_audio_processes()
-        if procs:
-            sep = QListWidgetItem("--- 以下为当前活跃的播放器进程 ---")
-            sep.setFlags(Qt.ItemFlag.NoItemFlags)
-            self.list_widget.addItem(sep)
-
-            for p in procs:
-                tag = "🎵 音乐软件" if p["is_player"] else "💻 应用"
-                text = f"{tag}: {p['display_name']} (PID: {p['pid']}, {p['name']})"
-                item = QListWidgetItem(text)
-                item.setData(Qt.ItemDataRole.UserRole, p)
-                self.list_widget.addItem(item)
-
         self.list_widget.setCurrentRow(0)
 
     def filter_items(self, text: str):
@@ -130,8 +114,5 @@ class ProcessSelectorDialog(QDialog):
                 data = curr_item.data(Qt.ItemDataRole.UserRole)
                 if isinstance(data, int):
                     self.selected_device_index = data
-                elif isinstance(data, dict):
-                    self.selected_process = data
-                    self.selected_device_index = None
 
         self.accept()

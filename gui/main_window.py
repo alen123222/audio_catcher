@@ -173,11 +173,7 @@ class MainWindow(QMainWindow):
                 self.selected_source_name = "系统默认音频输出 (WASAPI Loopback)"
             else:
                 self.selected_device_index = dlg.selected_device_index
-                if dlg.selected_process:
-                    p = dlg.selected_process
-                    self.selected_source_name = f"应用: {p['display_name']} (PID: {p['pid']})"
-                else:
-                    self.selected_source_name = f"设备 Device #{dlg.selected_device_index}"
+                self.selected_source_name = f"设备 Device #{dlg.selected_device_index}"
             
             self.lbl_source.setText(f"音源: <b>{self.selected_source_name}</b>")
 
